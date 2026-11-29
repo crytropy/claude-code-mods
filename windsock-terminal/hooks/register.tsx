@@ -196,7 +196,7 @@ async function rowOf($: EngineInterface, e: Parameters<EngineInterface['ui']['re
 
   if (cellWidth(usageText) + 2 + cellWidth(clockText) <= columns) {
     return (
-      <Box key="row" flexDirection="row" justifyContent="space-between">
+      <Box key="row" width={columns} flexDirection="row" justifyContent="space-between">
         {usage}
         {clock}
       </Box>
@@ -206,7 +206,7 @@ async function rowOf($: EngineInterface, e: Parameters<EngineInterface['ui']['re
   return (
     <Box key="rows" flexDirection="column">
       {usage}
-      <Box key="cache-row" flexDirection="row" justifyContent="flex-end">
+      <Box key="cache-row" width={columns} flexDirection="row" justifyContent="flex-end">
         {clock}
       </Box>
     </Box>
