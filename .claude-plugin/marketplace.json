@@ -16,6 +16,11 @@
       "source": "./windsock-ultra"
     },
     {
+      "name": "windsock-terminal",
+      "description": "終端機用（Ultra 方案）：整排資訊列移到輸入框下方，只顯示用量和快取倒數，沒有 PR 狀態",
+      "source": "./windsock-terminal"
+    },
+    {
       "name": "output-style",
       "description": "輸入框下方顯示目前的 output style，並用 /style 切換",
       "source": "./output-style"

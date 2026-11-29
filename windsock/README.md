@@ -76,22 +76,30 @@ Claude 用 Bash 或 PowerShell 跑完 `git push`、`gh pr create`、`gh pr ready
 | 1 分鐘以內 | 紅色 |
 | 時間到 | 停在紅色的 `00:00` |
 
-## 兩個版本
+## 三個版本
 
 | 版本 | 給誰用 | 左邊顯示 |
 |---|---|---|
 | `windsock` | Pro、Max | Context、5 小時、Fable 每週、每週 |
 | `windsock-ultra` | Ultra（沒有 5 小時限制） | Context、Fable 每週、每週 |
+| `windsock-terminal` | Ultra，在終端機裡用 | Context、Fable 每週、每週 |
 
-右邊的 PR 狀態和快取倒數，兩個版本都一樣。
+右邊的 PR 狀態和快取倒數，前兩個版本都一樣。
 
 ```text
 ☂ Showers 67%  134.4k/200k  ▲ +98.3k   ·   Fable 23%   ·   Week 12%     ✓ PR #12   ·   52:13
 ```
 
-Ultra 帳號在驗證完成前，用量裡還是會有 5 小時的數字；`windsock-ultra` 一律不顯示。
+Ultra 帳號在驗證完成前，用量裡還是會有 5 小時的數字；`windsock-ultra` 和 `windsock-terminal` 一律不顯示。
 
-兩個版本只能裝一個，同時啟用會畫出兩列。
+`windsock-terminal` 在終端機裡把整排資訊列移到輸入框下方（Claude Code 的 status line 那一排），輸入框上方不畫東西。左邊是用量，右邊是快取倒數，沒有 PR 狀態。視窗太窄時倒數換到第二排。你自己設定的 `statusLine` 指令照樣顯示，排在它下面。終端機以外（桌面 app 等）沒有這一排，所以還是畫在輸入框上方。
+
+```text
+> 輸入框
+☂ Showers 67%  134.4k/200k  ▲ +98.3k   ·   Fable 23%   ·   Week 12%                    52:13
+```
+
+三個版本只能裝一個，同時啟用會重複畫。
 
 ## 安裝（本機）
 
@@ -106,6 +114,7 @@ Ultra 帳號在驗證完成前，用量裡還是會有 5 小時的數字；`wind
 ```
 /plugin install windsock@claude-code-mods
 /plugin install windsock-ultra@claude-code-mods
+/plugin install windsock-terminal@claude-code-mods
 ```
 
 從一般版換成 Ultra 版：
@@ -132,6 +141,7 @@ Ultra 帳號在驗證完成前，用量裡還是會有 5 小時的數字；`wind
 
 | 版本 | 日期 | 內容 |
 | --- | --- | --- |
+| terminal 0.1.0 | 2026-11-29 | 新增 Terminal 版（`windsock-terminal`）：整排資訊列移到輸入框下方，不顯示 PR 狀態 |
 | 0.4.1 | 2026-11-27 | 拿掉資訊列第二排的 session 名稱：Claude Code 已經把名稱顯示在輸入框上緣，兩處重複 |
 | 0.4.0 | 2026-11-27 | 資訊列第二排顯示目前 session 的名稱 |
 | 0.3.6 | 2026-11-25 | PR 狀態：PR 在 merge queue 排隊時顯示 `⧗` |
