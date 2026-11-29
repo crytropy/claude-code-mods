@@ -5,11 +5,12 @@
 | 名稱 | 功能 | 說明 |
 |---|---|---|
 | `windsock` | 輸入框上方的資訊列：用量、PR 狀態、快取倒數（Pro、Max） | [windsock/README.md](windsock/README.md) |
-| `windsock-ultra` | 同上，Ultra 方案用（不顯示 5 小時） | [windsock/README.md](windsock/README.md#兩個版本) |
+| `windsock-ultra` | 同上，Ultra 方案用（不顯示 5 小時） | [windsock/README.md](windsock/README.md#三個版本) |
+| `windsock-terminal` | Ultra 方案、終端機用：整排移到輸入框下方，只有用量和快取倒數 | [windsock/README.md](windsock/README.md#三個版本) |
 | `output-style` | 輸入框下方顯示目前的 output style，`/style` 切換 | [output-style/README.md](output-style/README.md) |
 | `one-click-handoff` | Context 用到 70% 時，一鍵寫交接文件並開新對話 | [one-click-handoff/README.md](one-click-handoff/README.md) |
 
-`windsock` 和 `windsock-ultra` 只能裝一個。
+`windsock`、`windsock-ultra`、`windsock-terminal` 只能裝一個。
 
 ## 安裝
 

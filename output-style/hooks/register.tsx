@@ -126,7 +126,9 @@ export const register: Register = on => {
     const name = await read($, current)
     const label = name
     const columns = e.viewport?.columns
-    if (columns === undefined || columns < label.length + 4) {
+    // The terminal draws its mode pill before this line, so a tree as wide as the screen does
+    // not fit beside it and wraps: there the engine keeps its own line and adds the name after it.
+    if (e.surface === 'terminal' || columns === undefined || columns < label.length + 4) {
       return next({ ...e, props: { ...e.props, tail: label } })
     }
     const { Box, Text } = $.ui.resolve(e)
