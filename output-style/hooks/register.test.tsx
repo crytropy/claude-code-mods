@@ -40,50 +40,80 @@ test('no status line is pinned: the name shows only on the hint line', async ($,
   expect(pinned).toEqual([])
 })
 
-test('the hint line shows the current style on the right', async ($, on) => {
-  world(on, 'ELI5')
-  await $.session.start(START)
-
-  for (const surface of SURFACES) {
-    const ui = await $.ui.mount({
-      plugin: PLUGIN,
-      surface,
-      component: 'PromptHint',
-      props: HINT,
-      viewport: { columns: 100, rows: 40 },
-    })
-    expect(await ui.find({ text: /ELI5/ })).toBeDefined()
-    expect(await ui.find({ text: '? for shortcuts' })).toBeDefined()
-    await ui.unmount()
-  }
-})
-
-test('a narrow line falls back to a tail on the engine hint', async ($, on) => {
-  world(on, 'ELI5')
-  // The engine's own line: the hint, the tail dim after it.
+/** The engine's own line beneath the plugin: the hint, the tail dim after it. */
+function engineLine(on: On) {
   on('ui.render', { component: 'PromptHint' }, ($, e) => {
     const { Text } = $.ui.resolve(e)
     return (
       <Text>
-        {e.props.hint} <Text dimColor>{e.props.tail ?? ''}</Text>
+        {e.props.hint} <Text dimColor>{e.props.tail ?? 'no tail'}</Text>
       </Text>
     )
   })
+}
+
+test('off the terminal the hint line shows the current style on the right', async ($, on) => {
+  world(on, 'ELI5')
+  engineLine(on)
   await $.session.start(START)
 
   const ui = await $.ui.mount({
     plugin: PLUGIN,
-    surface: 'terminal',
+    surface: 'desktop',
     component: 'PromptHint',
     props: HINT,
-    viewport: { columns: 10, rows: 24 },
+    viewport: { columns: 100, rows: 40 },
   })
-  const drawn = await ui.drawn()
-  expect(JSON.stringify(drawn)).toContain('ELI5')
+  expect(await ui.find({ text: /ELI5/ })).toBeDefined()
+  expect(await ui.find({ text: '? for shortcuts' })).toBeDefined()
+  const drawn = JSON.stringify(await ui.drawn())
+  expect(drawn).toContain('space-between')
+  expect(drawn).not.toContain('no tail')
+  await ui.unmount()
+})
+
+test('on the terminal the engine keeps its own line, the style a tail after it, however wide', async ($, on) => {
+  world(on, 'ELI5')
+  engineLine(on)
+  await $.session.start(START)
+
+  for (const columns of [10, 105]) {
+    const ui = await $.ui.mount({
+      plugin: PLUGIN,
+      surface: 'terminal',
+      component: 'PromptHint',
+      props: HINT,
+      viewport: { columns, rows: 24 },
+    })
+    const drawn = JSON.stringify(await ui.drawn())
+    expect(drawn).toContain('ELI5')
+    expect(drawn).not.toContain('no tail')
+    // No tree of its own as wide as the screen: that wrapped beside the mode pill.
+    expect(drawn).not.toContain('space-between')
+    await ui.unmount()
+  }
+})
+
+test('a narrow line off the terminal falls back to a tail on the engine hint', async ($, on) => {
+  world(on, 'ELI5')
+  engineLine(on)
+  await $.session.start(START)
+
+  const ui = await $.ui.mount({
+    plugin: PLUGIN,
+    surface: 'desktop',
+    component: 'PromptHint',
+    props: HINT,
+    viewport: { columns: 6, rows: 24 },
+  })
+  const drawn = JSON.stringify(await ui.drawn())
+  expect(drawn).toContain('ELI5')
+  expect(drawn).not.toContain('space-between')
   await ui.unmount()
 })
 
 test('prompt.compose keeps the shown style in step with the engine', async ($, on) => {
+  engineLine(on)
   on('prompt.compose', () => ({ sections: [] }))
   await $.prompt.compose({
     model: 'claude-fable-5-1',
