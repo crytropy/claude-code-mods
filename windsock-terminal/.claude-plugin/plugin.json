@@ -1,7 +1,7 @@
 {
   "name": "windsock-terminal",
   "displayName": "輸入框資訊列（Terminal）",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "終端機用的 windsock（Ultra 方案）：整排資訊列畫在輸入框下方的 status line，左邊是用量（Context、Fable 每週、每週），右邊是主對話 1 小時快取的倒數，不顯示 PR 狀態。不要和 windsock、windsock-ultra 一起啟用。",
   "author": {
     "name": "crytropy"
