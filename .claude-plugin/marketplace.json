@@ -3,7 +3,7 @@
   "owner": {
     "name": "crytropy"
   },
-  "description": "crytropy 的 Claude Code mod：資訊列、output style 切換、一鍵交接",
+  "description": "crytropy 的 Claude Code mod：資訊列、output style 切換、一鍵交接、快速回覆按鈕",
   "plugins": [
     {
       "name": "windsock",
@@ -29,6 +29,11 @@
       "name": "one-click-handoff",
       "description": "Context 用到 70% 時，一鍵寫交接文件並開新對話",
       "source": "./one-click-handoff"
+    },
+    {
+      "name": "quick-reply",
+      "description": "終端機輸入框下方的快速回覆按鈕：LGTM、TLDR，按一下就送出",
+      "source": "./quick-reply"
     }
   ]
 }

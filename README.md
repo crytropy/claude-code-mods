@@ -9,6 +9,7 @@
 | `windsock-terminal` | Ultra 方案、終端機用：整排移到輸入框下方，只有用量和快取倒數 | [windsock/README.md](windsock/README.md#三個版本) |
 | `output-style` | 輸入框下方顯示目前的 output style，`/style` 切換 | [output-style/README.md](output-style/README.md) |
 | `one-click-handoff` | Context 用到 70% 時，一鍵寫交接文件並開新對話 | [one-click-handoff/README.md](one-click-handoff/README.md) |
+| `quick-reply` | 終端機輸入框下方的快速回覆按鈕：LGTM、TLDR | [quick-reply/README.md](quick-reply/README.md) |
 
 `windsock`、`windsock-ultra`、`windsock-terminal` 只能裝一個。
 
@@ -19,6 +20,7 @@
 /plugin install windsock@claude-code-mods
 /plugin install output-style@claude-code-mods
 /plugin install one-click-handoff@claude-code-mods
+/plugin install quick-reply@claude-code-mods
 ```
 
 也可以開 `/plugin`，到 `claude-code-mods` marketplace 裡挑。
