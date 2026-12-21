@@ -1,0 +1,9 @@
+{
+  "name": "quick-reply",
+  "displayName": "快速回覆按鈕",
+  "version": "0.1.0",
+  "description": "終端機輸入框下方那列的右邊放快速回覆按鈕（LGTM、TLDR），按一下就送出。",
+  "author": {
+    "name": "crytropy"
+  }
+}
